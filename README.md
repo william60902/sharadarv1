@@ -20,6 +20,14 @@ committed and pushed as routine repository maintenance without asking again.
 
 ## Operational commands
 
+Production scheduling was paused on 2026-11-28, including daily ingestion,
+monthly reconciliation, and scheduled health alerts. The archived schedule
+below is retained for a future restart. Existing Mongo and NAS data remain
+available for historical reads. Check source freshness before using them.
+
+Before resuming, verify subscription access, review the missed update window,
+and coordinate with the Foundry consumers and the Hub supercomputer schedule.
+
 ```bash
 # Paid endpoint canary without writing data
 venv/bin/python scripts/check_api_access.py
@@ -50,7 +58,7 @@ The initial PROD baseline completed on 2026-08-31. Reconciliation and selected
 table reruns remain protected by `--execute` and two exact confirmations; see
 `docs/20260831_dev_storage_and_prod_backfill_readiness.md`.
 
-Three cron entries on `medina-supercomputer` now operate PROD:
+The paused PROD schedule on `medina-supercomputer` comprised three entries:
 
 - `com.medina.sharadar-prod-daily`: once after 00:45 America/New_York, updating
   `tickers`, `fundamentals`, and `daily` by `lastupdated`, plus bounded date
